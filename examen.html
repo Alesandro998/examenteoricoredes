@@ -1,0 +1,1753 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Examen Teórico — Redes II (Ses. 06-09) — 200 preguntas</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+        body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; max-width:900px; margin:20px auto; line-height:1.5; color:#111; }
+        h1 { color:#0b66c3; }
+        .question { margin:18px 0; padding:12px; border-radius:8px; background:#f7f9fc; display: none; /* Inicialmente oculto */ }
+        .qtext { font-weight:600; margin-bottom:8px; }
+        label { display:block; margin:4px 0; cursor:pointer; }
+        .note { font-size:0.95rem; color:#444; margin-top:12px; }
+        details { margin-top:18px; }
+        .answers { background:#fff8e1; padding:12px; border-radius:8px; }
+        footer { margin-top:30px; font-size:0.9rem; color:#555; }
+        .btn { margin-top:10px; padding:8px 12px; background:#0b66c3; color:white; border:none; border-radius:6px; cursor:pointer; font-weight: bold; }
+        .btn:hover { background:#0a5aa8; }
+        #start-area, #score-area { text-align: center; padding: 40px; border: 2px solid #0b66c3; border-radius: 10px; margin-bottom: 20px;}
+        #timer-area { text-align: right; font-size: 1.2rem; font-weight: bold; color: #d9534f; margin-bottom: 20px; display: none; /* Inicialmente oculto */ }
+        #navigation-buttons { text-align: center; margin: 20px 0; display: none; /* Inicialmente oculto */ }
+        .nav-btn { margin: 0 5px; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <h1>Examen Teórico — Redes II (Sesiones 06–09)</h1>
+    <p>Instrucciones: responde <strong>200 preguntas</strong>. La mayoría son selección única; algunas son Verdadero / Falso. Tienes <strong>3.5 horas (210 minutos)</strong>. Al finalizar el tiempo o completar el examen, se calculará tu calificación.</p>
+
+    <div id="start-area">
+        <h2>Bienvenido/a al Examen</h2>
+        <p>Este examen contiene 200 preguntas y tienes 3 horas y 30 minutos para completarlo.</p>
+        <button class="btn" id="start-exam-btn">Iniciar Examen</button>
+    </div>
+
+    <div id="timer-area">
+        Tiempo restante: <span id="countdown">03:30:00</span>
+    </div>
+
+    <div id="score-area" class="hidden">
+        <h2>Resultados del Examen</h2>
+        <p>Has respondido <span id="answered-count">0</span> de <span id="total-questions-display">200</span> preguntas.</p>
+        <p>Tu puntuación es: <strong><span id="final-score">0</span> / 200</strong>.</p>
+        <button class="btn" onclick="document.getElementById('answer-key-details').open = true;">Ver Clave de Respuestas</button>
+    </div>
+
+    <form id="exam-form" class="hidden">
+
+        <div class="question" id="q1">
+          <div class="qtext">1. ¿Cuál es el objetivo principal de la NAT (Network Address Translation)?</div>
+          <label><input type="radio" name="q1" value="a"> Ocultar la dirección IP del enrutador</label>
+          <label><input type="radio" name="q1" value="b"> Facilitar la comunicación entre redes locales</label>
+          <label><input type="radio" name="q1" value="c"> Permitir que varios dispositivos compartan una única dirección IP pública</label>
+          <label><input type="radio" name="q1" value="d"> Asignar direcciones IP estáticas a todos los dispositivos</label>
+        </div>
+
+        <div class="question" id="q2">
+          <div class="qtext">2. ¿Cuál de las siguientes direcciones pertenece a los rangos privados IPv4 definidos por RFC/estándares?</div>
+          <label><input type="radio" name="q2" value="a"> 8.8.8.8</label>
+          <label><input type="radio" name="q2" value="b"> 192.168.1.10</label>
+          <label><input type="radio" name="q2" value="c"> 100.64.0.1</label>
+          <label><input type="radio" name="q2" value="d"> 203.0.113.5</label>
+        </div>
+        <div class="question" id="q3">
+  <div class="qtext">3. ¿Qué tipo de NAT asigna una única dirección pública a múltiples direcciones privadas usando distintos números de puerto?</div>
+  <label><input type="radio" name="q3" value="a"> NAT estática</label>
+  <label><input type="radio" name="q3" value="b"> NAT dinámica</label>
+  <label><input type="radio" name="q3" value="c"> PAT (Traducción de Dirección de Puerto)</label>
+  <label><input type="radio" name="q3" value="d"> NAT inversa</label>
+</div>
+
+<div class="question" id="q4">
+  <div class="qtext">4. Señala la afirmación correcta sobre NAT (verdadero o falso).</div>
+  <label><input type="radio" name="q4" value="v"> Verdadero: NAT puede mejorar la seguridad al ocultar direcciones internas.</label>
+  <label><input type="radio" name="q4" value="f"> Falso: NAT reemplaza la necesidad de firewall.</label>
+</div>
+
+<div class="question" id="q5">
+  <div class="qtext">5. ¿Cuál es el archivo de configuración principal de BIND en Linux?</div>
+  <label><input type="radio" name="q5" value="a"> /etc/bind/bind.conf</label>
+  <label><input type="radio" name="q5" value="b"> /etc/named.conf (named.conf)</label>
+  <label><input type="radio" name="q5" value="c"> /etc/dns.conf</label>
+  <label><input type="radio" name="q5" value="d"> /etc/resolve.conf</label>
+</div>
+
+<div class="question" id="q6">
+  <div class="qtext">6. ¿Qué registro DNS se utiliza para mapear nombres a direcciones IPv4?</div>
+  <label><input type="radio" name="q6" value="a"> PTR</label>
+  <label><input type="radio" name="q6" value="b"> A</label>
+  <label><input type="radio" name="q6" value="c"> MX</label>
+  <label><input type="radio" name="q6" value="d"> CNAME</label>
+</div>
+
+<div class="question" id="q7">
+  <div class="qtext">7. ¿Qué registro DNS se usa para resoluciones inversas (IP → nombre)?</div>
+  <label><input type="radio" name="q7" value="a"> A</label>
+  <label><input type="radio" name="q7" value="b"> MX</label>
+  <label><input type="radio" name="q7" value="c"> PTR</label>
+  <label><input type="radio" name="q7" value="d"> SRV</label>
+</div>
+
+<div class="question" id="q8">
+  <div class="qtext">8. ¿Qué comando es correcto para iniciar el servicio de BIND (named) en sistemas con systemd (por ejemplo CentOS 7+)?</div>
+  <label><input type="radio" name="q8" value="a"> systemctl start named</label>
+  <label><input type="radio" name="q8" value="b"> service bind start</label>
+  <label><input type="radio" name="q8" value="c"> /etc/init.d/named run</label>
+  <label><input type="radio" name="q8" value="d"> namedctl up</label>
+</div>
+
+<div class="question" id="q9">
+  <div class="qtext">9. ¿Qué significa DHCP?</div>
+  <label><input type="radio" name="q9" value="a"> Domain Hosting Control Protocol</label>
+  <label><input type="radio" name="q9" value="b"> Dynamic Host Configuration Protocol</label>
+  <label><input type="radio" name="q9" value="c"> Data Handling & Configuration Protocol</label>
+  <label><input type="radio" name="q9" value="d"> Direct Host Connectivity Protocol</label>
+</div>
+
+<div class="question" id="q10">
+  <div class="qtext">10. Archivo principal de configuración de dhcpd en Linux.</div>
+  <label><input type="radio" name="q10" value="a"> /etc/dhcp/dhcpd.conf</label>
+  <label><input type="radio" name="q10" value="b"> /etc/dhcpd/leases.conf</label>
+  <label><input type="radio" name="q10" value="c"> /etc/dhcpd.conf.d</label>
+  <label><input type="radio" name="q10" value="d"> /etc/dhcp/options.conf</label>
+</div>
+
+<div class="question" id="q11">
+  <div class="qtext">11. ¿Qué opción DHCP indica los servidores DNS que deben usar los clientes?</div>
+  <label><input type="radio" name="q11" value="a"> domain-name</label>
+  <label><input type="radio" name="q11" value="b"> domain-name-servers</label>
+  <label><input type="radio" name="q11" value="c"> default-gateway</label>
+  <label><input type="radio" name="q11" value="d"> subnet-mask</label>
+</div>
+
+<div class="question" id="q12">
+  <div class="qtext">12. Métodos de asignación en DHCP: ¿cuál asigna IPs temporalmente con tiempo de arrendamiento?</div>
+  <label><input type="radio" name="q12" value="a"> Asignación manual</label>
+  <label><input type="radio" name="q12" value="b"> Asignación automática</label>
+  <label><input type="radio" name="q12" value="c"> Asignación dinámica</label>
+  <label><input type="radio" name="q12" value="d"> Asignación estática</label>
+</div>
+
+<div class="question" id="q13">
+  <div class="qtext">13. Comando para iniciar el servicio dhcpd en sistemas con systemd:</div>
+  <label><input type="radio" name="q13" value="a"> systemctl start dhcpd.service</label>
+  <label><input type="radio" name="q13" value="b"> service start dhcpd</label>
+  <label><input type="radio" name="q13" value="c"> dhcpd --run</label>
+  <label><input type="radio" name="q13" value="d"> chkconfig start dhcpd</label>
+</div>
+
+<div class="question" id="q14">
+  <div class="qtext">14. ¿Cuál es una desventaja típica de usar NAT?</div>
+  <label><input type="radio" name="q14" value="a"> Mejora la funcionalidad end-to-end</label>
+  <label><input type="radio" name="q14" value="b"> Deteriora la funcionalidad extremo a extremo y puede complicar túneles</label>
+  <label><input type="radio" name="q14" value="c"> Hace innecesario el uso de direcciones privadas</label>
+  <label><input type="radio" name="q14" value="d"> Elimina la necesidad de registros PTR</label>
+</div>
+
+<div class="question" id="q15">
+  <div class="qtext">15. En RRAS (Windows Server), ¿qué utilidad/ comando se usa comúnmente para administrar la configuración?</div>
+  <label><input type="radio" name="q15" value="a"> ipconfig</label>
+  <label><input type="radio" name="q15" value="b"> netsh</label>
+  <label><input type="radio" name="q15" value="c"> dnsmmgmt</label>
+  <label><input type="radio" name="q15" value="d"> routeadd</label>
+</div>
+
+<div class="question" id="q16">
+  <div class="qtext">16. ¿Qué comando recarga la configuración de BIND sin detener el servicio (systemd + rndc)?</div>
+  <label><input type="radio" name="q16" value="a"> systemctl restart named</label>
+  <label><input type="radio" name="q16" value="b"> rndc reload</label>
+  <label><input type="radio" name="q16" value="c"> named -reload</label>
+  <label><input type="radio" name="q16" value="d"> service named force-reload</label>
+</div>
+
+<div class="question" id="q17">
+  <div class="qtext">17. ¿Qué registro DNS permite crear un alias (nombre alternativo) apuntando a otro nombre?</div>
+  <label><input type="radio" name="q17" value="a"> A</label>
+  <label><input type="radio" name="q17" value="b"> MX</label>
+  <label><input type="radio" name="q17" value="c"> CNAME</label>
+  <label><input type="radio" name="q17" value="d"> NS</label>
+</div>
+
+<div class="question" id="q18">
+  <div class="qtext">18. Verdadero / Falso: PAT usa números de puerto para distinguir sesiones de múltiples hosts que comparten una IP pública.</div>
+  <label><input type="radio" name="q18" value="v"> Verdadero</label>
+  <label><input type="radio" name="q18" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q19">
+  <div class="qtext">19. En vsftpd, ¿qué opción permite habilitar acceso anónimo?</div>
+  <label><input type="radio" name="q19" value="a"> write_enable=YES</label>
+  <label><input type="radio" name="q19" value="b"> anonymous_enable=YES</label>
+  <label><input type="radio" name="q19" value="c"> local_enable=NO</label>
+  <label><input type="radio" name="q19" value="d"> xferlog_enable=NO</label>
+</div>
+
+<div class="question" id="q20">
+  <div class="qtext">20. ¿Qué modo FTP requiere que el servidor inicie la conexión al puerto indicado por el cliente?</div>
+  <label><input type="radio" name="q20" value="a"> Modo pasivo (PASV)</label>
+  <label><input type="radio" name="q20" value="b"> Modo activo (PORT)</label>
+  <label><input type="radio" name="q20" value="c"> Modo seguro (FTPS)</label>
+  <label><input type="radio" name="q20" value="d"> Modo local</label>
+</div>
+
+<div class="question" id="q21">
+  <div class="qtext">21. ¿Qué directiva de Apache habilita SSL en un VirtualHost?</div>
+  <label><input type="radio" name="q21" value="a"> SSLEngine on</label>
+  <label><input type="radio" name="q21" value="b"> SSLProtocol off</label>
+  <label><input type="radio" name="q21" value="c"> SSLActivate yes</label>
+  <label><input type="radio" name="q21" value="d"> EnableSSL 1</label>
+</div>
+
+<div class="question" id="q22">
+  <div class="qtext">22. ¿Qué archivos en Apache se usan típicamente para el certificado y la clave privada?</div>
+  <label><input type="radio" name="q22" value="a"> /etc/pki/tls/certs/server.crt y /etc/pki/tls/private/server.key</label>
+  <label><input type="radio" name="q22" value="b"> /var/www/ssl/cert.pem y /var/www/ssl/key.pem</label>
+  <label><input type="radio" name="q22" value="c"> /etc/ssl/ssl.crt y /etc/ssl/ssl.key</label>
+  <label><input type="radio" name="q22" value="d"> /usr/local/apache/certs/server.cert y /usr/local/apache/keys/server.key</label>
+</div>
+
+<div class="question" id="q23">
+  <div class="qtext">23. ¿Qué extensión/protocolo permite al navegador indicar el nombre del servidor antes de la negociación SSL (SNI)?</div>
+  <label><input type="radio" name="q23" value="a"> Server Name Indication</label>
+  <label><input type="radio" name="q23" value="b"> TLS Host Header</label>
+  <label><input type="radio" name="q23" value="c"> SSL Virtual Host Extension</label>
+  <label><input type="radio" name="q23" value="d"> HTTPS Host Negotiation</label>
+</div>
+<div class="question" id="q24">
+  <div class="qtext">24. ¿Cuál es una ventaja principal de usar DHCP en una red grande?</div>
+  <label><input type="radio" name="q24" value="a"> Elimina la necesidad de usar direcciones privadas</label>
+  <label><input type="radio" name="q24" value="b"> Facilita la administración de direcciones IP y evita asignación manual masiva</label>
+  <label><input type="radio" name="q24" value="c"> Asegura conexiones VPN automáticamente</label>
+  <label><input type="radio" name="q24" value="d"> Mejora la velocidad de routing</label>
+</div>
+
+<div class="question" id="q25">
+  <div class="qtext">25. ¿Cuál puerto usa HTTP y cuál HTTPS por defecto?</div>
+  <label><input type="radio" name="q25" value="a"> 21 / 22</label>
+  <label><input type="radio" name="q25" value="b"> 80 / 443</label>
+  <label><input type="radio" name="q25" value="c"> 25 / 465</label>
+  <label><input type="radio" name="q25" value="d"> 8080 / 8443</label>
+</div>
+
+<div class="question" id="q26">
+  <div class="qtext">26. Verdadero / Falso: Un servidor DNS autoritativo responde con información de zona que administra (no responde siempre con información cacheada de terceros).</div>
+  <label><input type="radio" name="q26" value="v"> Verdadero</label>
+  <label><input type="radio" name="q26" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q27">
+  <div class="qtext">27. En una práctica de NAT doméstico, ¿qué elemento se configura normalmente en el router para que los equipos internos accedan a Internet?</div>
+  <label><input type="radio" name="q27" value="a"> Habilitar NAT/PAT y configurar IP pública en la interfaz WAN</label>
+  <label><input type="radio" name="q27" value="b"> Deshabilitar el DHCP</label>
+  <label><input type="radio" name="q27" value="c"> Asignar a cada equipo una IP pública</label>
+  <label><input type="radio" name="q27" value="d"> Cambiar el MTU de todos los dispositivos</label>
+</div>
+
+<div class="question" id="q28">
+  <div class="qtext">28. ¿Cuál de las siguientes afirmaciones describe mejor la función de un servidor VPN?</div>
+  <label><input type="radio" name="q28" value="a"> Proporciona acceso seguro a una red privada a través de Internet</label>
+  <label><input type="radio" name="q28" value="b"> Acelera las descargas de archivos multimedia</label>
+  <label><input type="radio" name="q28" value="c"> Proporciona resolución de nombres DNS a clientes</label>
+  <label><input type="radio" name="q28" value="d"> Asigna direcciones IP públicas a usuarios locales</label>
+</div>
+
+<div class="question" id="q29">
+  <div class="qtext">29. ¿Qué servicio en Windows Server se utiliza para ofrecer enrutamiento, NAT y VPN integrada?</div>
+  <label><input type="radio" name="q29" value="a"> DHCP Server</label>
+  <label><input type="radio" name="q29" value="b"> DNS Server</label>
+  <label><input type="radio" name="q29" value="c"> Routing and Remote Access Service (RRAS)</label>
+  <label><input type="radio" name="q29" value="d"> DirectAccess</label>
+</div>
+
+<div class="question" id="q30">
+  <div class="qtext">30. ¿Cuál es el propósito de `default-lease-time` en dhcpd.conf?</div>
+  <label><input type="radio" name="q30" value="a"> Definir la máscara de subred por defecto</label>
+  <label><input type="radio" name="q30" value="b"> Especificar el tiempo por defecto (segundos) del arrendamiento DHCP</label>
+  <label><input type="radio" name="q30" value="c"> Indicar el gateway por defecto</label>
+  <label><input type="radio" name="q30" value="d"> Establecer el servidor DNS por defecto</label>
+</div>
+
+<div class="question" id="q31">
+  <div class="qtext">31. En BIND, ¿qué archivo define las zonas directas e inversas que el servidor atiende?</div>
+  <label><input type="radio" name="q31" value="a"> named.conf</label>
+  <label><input type="radio" name="q31" value="b"> /etc/hosts</label>
+  <label><input type="radio" name="q31" value="c"> resolv.conf</label>
+  <label><input type="radio" name="q31" value="d"> zones.db</label>
+</div>
+
+<div class="question" id="q32">
+  <div class="qtext">32. ¿Qué es una dirección "inside local" en terminología NAT?</div>
+  <label><input type="radio" name="q32" value="a"> La dirección IP pública del router</label>
+  <label><input type="radio" name="q32" value="b"> La dirección IP privada asignada a un host dentro de la red local</label>
+  <label><input type="radio" name="q32" value="c"> La dirección IP de un servidor DNS externo</label>
+  <label><input type="radio" name="q32" value="d"> Una dirección multicast</label>
+</div>
+
+<div class="question" id="q33">
+  <div class="qtext">33. Verdadero / Falso: La implementación de NAT hace imposible utilizar técnicas end-to-end que requieren direcciones IP públicas únicas en ambos extremos.</div>
+  <label><input type="radio" name="q33" value="v"> Verdadero</label>
+  <label><input type="radio" name="q33" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q34">
+  <div class="qtext">34. En vsftpd, ¿qué directiva controla si los usuarios locales pueden iniciar sesión?</div>
+  <label><input type="radio" name="q34" value="a"> local_enable</label>
+  <label><input type="radio" name="q34" value="b"> anon_enable</label>
+  <label><input type="radio" name="q34" value="c"> userlist_enable</label>
+  <label><input type="radio" name="q34" value="d"> write_enable</label>
+</div>
+
+<div class="question" id="q35">
+  <div class="qtext">35. ¿Qué servicio se encarga de traducir nombres de dominio a IP en una red (resolución de nombres)?</div>
+  <label><input type="radio" name="q35" value="a"> DHCP</label>
+  <label><input type="radio" name="q35" value="b"> DNS</label>
+  <label><input type="radio" name="q35" value="c"> NAT</label>
+  <label><input type="radio" name="q35" value="d"> FTP</label>
+</div>
+
+<div class="question" id="q36">
+  <div class="qtext">36. ¿Qué comando muestra la configuración IP en Windows (útil después de configurar RRAS)?</div>
+  <label><input type="radio" name="q36" value="a"> ipconfig</label>
+  <label><input type="radio" name="q36" value="b"> ifconfig</label>
+  <label><input type="radio" name="q36" value="c"> route</label>
+  <label><input type="radio" name="q36" value="d"> netstat</label>
+</div>
+
+<div class="question" id="q37">
+  <div class="qtext">37. ¿Cuál de estas es una dirección privada válida en RFC1918?</div>
+  <label><input type="radio" name="q37" value="a"> 172.16.5.10</label>
+  <label><input type="radio" name="q37" value="b"> 172.32.0.1</label>
+  <label><input type="radio" name="q37" value="c"> 196.168.0.1</label>
+  <label><input type="radio" name="q37" value="d"> 203.0.113.1</label>
+</div>
+
+<div class="question" id="q38">
+  <div class="qtext">38. ¿Qué herramienta se usa para administrar BIND remotamente y para recargas, entre otras funciones?</div>
+  <label><input type="radio" name="q38" value="a"> rndc</label>
+  <label><input type="radio" name="q38" value="b"> bindctl</label>
+  <label><input type="radio" name="q38" value="c"> namedctl</label>
+  <label><input type="radio" name="q38" value="d"> dnsadm</label>
+</div>
+
+<div class="question" id="q39">
+  <div class="qtext">39. Verdadero / Falso: Al usar PAT, el rango de puertos disponible en la IP pública puede convertirse en un recurso contensionado si hay muchísimas sesiones salientes simultáneas.</div>
+  <label><input type="radio" name="q39" value="v"> Verdadero</label>
+  <label><input type="radio" name="q39" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q40">
+  <div class="qtext">40. ¿Qué documento RFC es la referencia clásica para DHCP (versión histórica y base del protocolo moderno)?</div>
+  <label><input type="radio" name="q40" value="a"> RFC 1918</label>
+  <label><input type="radio" name="q40" value="b"> RFC 2131</label>
+  <label><input type="radio" name="q40" value="c"> RFC 1035</label>
+  <label><input type="radio" name="q40" value="d"> RFC 3022</label>
+</div>
+
+<div class="question" id="q41">
+  <div class="qtext">41. ¿Qué rango de direcciones IPv4 se reserva para la NAT de «corta vida local» (RFC 1918) en 172.16.0.0/12?</div>
+  <label><input type="radio" name="q41" value="a"> 172.16.0.0 – 172.31.255.255</label>
+  <label><input type="radio" name="q41" value="b"> 172.16.0.0 – 172.16.255.255</label>
+  <label><input type="radio" name="q41" value="c"> 172.32.0.0 – 172.47.255.255</label>
+  <label><input type="radio" name="q41" value="d"> 172.0.0.0 – 172.15.255.255</label>
+</div>
+
+<div class="question" id="q42">
+  <div class="qtext">42. En la configuración de NAT estática, ¿cuál es la relación típica entre la dirección local interna y la global externa?</div>
+  <label><input type="radio" name="q42" value="a"> Uno a muchos</label>
+  <label><input type="radio" name="q42" value="b"> Muchos a uno</label>
+  <label><input type="radio" name="q42" value="c"> Uno a uno</label>
+  <label><input type="radio" name="q42" value="d"> Ninguna correspondencia</label>
+</div>
+
+<div class="question" id="q43">
+  <div class="qtext">43. Verdadero / Falso: En DHCP, una “reserva” permite asignar una dirección IP permanente basada en la MAC del cliente.</div>
+  <label><input type="radio" name="q43" value="v"> Verdadero</label>
+  <label><input type="radio" name="q43" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q44">
+  <div class="qtext">44. ¿Qué directiva en dhcpd.conf define el tiempo máximo del arrendamiento?</div>
+  <label><input type="radio" name="q44" value="a"> max-lease-time</label>
+  <label><input type="radio" name="q44" value="b"> lease-time-max</label>
+  <label><input type="radio" name="q44" value="c"> lease-maximum</label>
+  <label><input type="radio" name="q44" value="d"> time-lease-max</label>
+</div>
+<div class="question" id="q45">
+  <div class="qtext">45. ¿Cuál comando permite habilitar que el servicio dhcpd arranque automáticamente en niveles de ejecución 2,3,4,5 en distribuciones antiguas?</div>
+  <label><input type="radio" name="q45" value="a"> chkconfig dhcpd on</label>
+  <label><input type="radio" name="q45" value="b"> systemctl enable dhcpd</label>
+  <label><input type="radio" name="q45" value="c"> service dhcpd enable</label>
+  <label><input type="radio" name="q45" value="d"> enable-dhcpd boot</label>
+</div>
+
+<div class="question" id="q46">
+  <div class="qtext">46. ¿Qué protocolo se utiliza comúnmente para cifrar conexiones VPN en un servidor como OpenVPN?</div>
+  <label><input type="radio" name="q46" value="a"> IPSec</label>
+  <label><input type="radio" name="q46" value="b"> FTP</label>
+  <label><input type="radio" name="q46" value="c"> HTTP</label>
+  <label><input type="radio" name="q46" value="d"> SNMP</label>
+</div>
+
+<div class="question" id="q47">
+  <div class="qtext">47. En un servidor Apache, ¿qué directiva se usa para especificar el archivo de certificado público?</div>
+  <label><input type="radio" name="q47" value="a"> SSLCertificateFile</label>
+  <label><input type="radio" name="q47" value="b"> SSLKeyFile</label>
+  <label><input type="radio" name="q47" value="c"> SSLPublicCert</label>
+  <label><input type="radio" name="q47" value="d"> SSLCertFile</label>
+</div>
+
+<div class="question" id="q48">
+  <div class="qtext">48. ¿Qué rango de puertos típicamente son usados por PAT cuando muchas sesiones salen usando una única dirección pública?</div>
+  <label><input type="radio" name="q48" value="a"> 1 – 1023</label>
+  <label><input type="radio" name="q48" value="b"> 1024 – 65535</label>
+  <label><input type="radio" name="q48" value="c"> 49152 – 65535</label>
+  <label><input type="radio" name="q48" value="d"> 2048 – 4096</label>
+</div>
+
+<div class="question" id="q49">
+  <div class="qtext">49. ¿Qué registro DNS se debe crear si queremos que “mail.midominio.com” reciba correos para “midominio.com”?</div>
+  <label><input type="radio" name="q49" value="a"> A</label>
+  <label><input type="radio" name="q49" value="b"> MX</label>
+  <label><input type="radio" name="q49" value="c"> PTR</label>
+  <label><input type="radio" name="q49" value="d"> CNAME</label>
+</div>
+
+<div class="question" id="q50">
+  <div class="qtext">50. Verdadero / Falso: En BIND, el archivo named.conf incluye las zonas directas e inversas que el servidor atiende.</div>
+  <label><input type="radio" name="q50" value="v"> Verdadero</label>
+  <label><input type="radio" name="q50" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q51">
+  <div class="qtext">51. En RRAS, ¿qué función proporciona la traducción de direcciones IP (NAT)?</div>
+  <label><input type="radio" name="q51" value="a"> Enrutamiento de paquetes entre subredes</label>
+  <label><input type="radio" name="q51" value="b"> Traducción de direcciones locales a externas</label>
+  <label><input type="radio" name="q51" value="c"> Asignación de direcciones IP dinámicas</label>
+  <label><input type="radio" name="q51" value="d"> Filtrado de contenido web</label>
+</div>
+
+<div class="question" id="q52">
+  <div class="qtext">52. ¿Cuál comando en Windows permite ver la tabla de rutas (útil tras configurar RRAS)?</div>
+  <label><input type="radio" name="q52" value="a"> route print</label>
+  <label><input type="radio" name="q52" value="b"> ipconfig /all</label>
+  <label><input type="radio" name="q52" value="c"> netsh show routes</label>
+  <label><input type="radio" name="q52" value="d"> tracert -r</label>
+</div>
+
+<div class="question" id="q53">
+  <div class="qtext">53. Verdadero / Falso: DHCP puede asignar automáticamente direcciones IP basadas en la MAC del cliente mediante reservas.</div>
+  <label><input type="radio" name="q53" value="v"> Verdadero</label>
+  <label><input type="radio" name="q53" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q54">
+  <div class="qtext">54. En BIND, ¿qué herramienta permite ver estadísticas en tiempo real del servidor DNS?</div>
+  <label><input type="radio" name="q54" value="a"> bindtop</label>
+  <label><input type="radio" name="q54" value="b"> rndc stats</label>
+  <label><input type="radio" name="q54" value="c"> named-stats</label>
+  <label><input type="radio" name="q54" value="d"> dnsmon</label>
+</div>
+
+<div class="question" id="q55">
+  <div class="qtext">55. ¿Cuál de los siguientes protocolos de aplicación normalmente se encamina sin traducción NAT?</div>
+  <label><input type="radio" name="q55" value="a"> SIP con ALG desactivado</label>
+  <label><input type="radio" name="q55" value="b"> FTP en modo estándar</label>
+  <label><input type="radio" name="q55" value="c"> HTTP</label>
+  <label><input type="radio" name="q55" value="d"> Telnet</label>
+</div>
+
+<div class="question" id="q56">
+  <div class="qtext">56. Verdadero / Falso: Un servidor FTP en modo activo requiere que el cliente permita conexiones entrantes en puertos altos.</div>
+  <label><input type="radio" name="q56" value="v"> Verdadero</label>
+  <label><input type="radio" name="q56" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q57">
+  <div class="qtext">57. ¿Qué archivo registra los arrendamientos actuales en un servidor DHCP en Linux?</div>
+  <label><input type="radio" name="q57" value="a"> dhcpd.leases</label>
+  <label><input type="radio" name="q57" value="b"> dhcpd.current</label>
+  <label><input type="radio" name="q57" value="c"> dhcpd.log</label>
+  <label><input type="radio" name="q57" value="d"> dhcpd.active</label>
+</div>
+
+<div class="question" id="q58">
+  <div class="qtext">58. ¿Qué valor de directiva en Apache impide que se use SSLv2?</div>
+  <label><input type="radio" name="q58" value="a"> SSLProtocol all -SSLv2</label>
+  <label><input type="radio" name="q58" value="b"> SSLEnable noSSLv2</label>
+  <label><input type="radio" name="q58" value="c"> SSLDisable SSLv2</label>
+  <label><input type="radio" name="q58" value="d"> SSLCipherSuite noSSLv2</label>
+</div>
+
+<div class="question" id="q59">
+  <div type="qtext">59. ¿Qué tipo de asignación NAT se suele usar en una red doméstica típica?</div>
+  <label><input type="radio" name="q59" value="a"> NAT estática</label>
+  <label><input type="radio" name="q59" value="b"> NAT dinámica</label>
+  <label><input type="radio" name="q59" value="c"> PAT (Sobrecarga de NAT)</label>
+  <label><input type="radio" name="q59" value="d"> DNAT de servidor</label>
+</div>
+
+<div class="question" id="q60">
+  <div class="qtext">60. Verdadero / Falso: En DHCP, los clientes que no renuevan su arrendamiento pueden perder la dirección IP asignada.</div>
+  <label><input type="radio" name="q60" value="v"> Verdadero</label>
+  <label><input type="radio" name="q60" value="f"> Falso</label>
+</div>
+<div class="question" id="q61">
+  <div class="qtext">61. ¿Qué comando en Linux se utiliza para verificar la resolución DNS?</div>
+  <label><input type="radio" name="q61" value="a"> dig</label>
+  <label><input type="radio" name="q61" value="b"> ping</label>
+  <label><input type="radio" name="q61" value="c"> nslookup</label>
+  <label><input type="radio" name="q61" value="d"> traceroute</label>
+</div>
+
+<div class="question" id="q62">
+  <div class="qtext">62. Verdadero / Falso: El archivo “/etc/resolv.conf” contiene los servidores DNS que el sistema utiliza para resolver nombres.</div>
+  <label><input type="radio" name="q62" value="v"> Verdadero</label>
+  <label><input type="radio" name="q62" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q63">
+  <div class="qtext">63. ¿Qué servicio de Windows Server permite crear y gestionar túneles VPN?</div>
+  <label><input type="radio" name="q63" value="a"> RRAS</label>
+  <label><input type="radio" name="q63" value="b"> IIS</label>
+  <label><input type="radio" name="q63" value="c"> DNS</label>
+  <label><input type="radio" name="q63" value="d"> NAT</label>
+</div>
+
+<div class="question" id="q64">
+  <div class="qtext">64. ¿Cuál es la extensión habitual de los archivos de zona directa en BIND?</div>
+  <label><input type="radio" name="q64" value="a"> .conf</label>
+  <label><input type="radio" name="q64" value="b"> .zone</label>
+  <label><input type="radio" name="q64" value="c"> .bind</label>
+  <label><input type="radio" name="q64" value="d"> .dns</label>
+</div>
+
+<div class="question" id="q65">
+  <div class="qtext">65. Verdadero / Falso: NAT ayuda a conservar direcciones IPv4 públicas limitadas.</div>
+  <label><input type="radio" name="q65" value="v"> Verdadero</label>
+  <label><input type="radio" name="q65" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q66">
+  <div class="qtext">66. ¿Qué tipo de NAT asigna múltiples IP privadas a una sola IP pública usando puertos?</div>
+  <label><input type="radio" name="q66" value="a"> NAT estática</label>
+  <label><input type="radio" name="q66" value="b"> PAT</label>
+  <label><input type="radio" name="q66" value="c"> NAT dinámica</label>
+  <label><input type="radio" name="q66" value="d"> DNAT</label>
+</div>
+
+<div class="question" id="q67">
+  <div class="qtext">67. ¿Qué protocolo usa el puerto UDP 67/68?</div>
+  <label><input type="radio" name="q67" value="a"> DNS</label>
+  <label><input type="radio" name="q67" value="b"> DHCP</label>
+  <label><input type="radio" name="q67" value="c"> FTP</label>
+  <label><input type="radio" name="q67" value="d"> NTP</label>
+</div>
+
+<div class="question" id="q68">
+  <div class="qtext">68. Verdadero / Falso: La función de RRAS puede configurarse tanto como enrutador como servidor VPN.</div>
+  <label><input type="radio" name="q68" value="v"> Verdadero</label>
+  <label><input type="radio" name="q68" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q69">
+  <div class="qtext">69. ¿Cuál es el propósito principal del registro PTR en DNS?</div>
+  <label><input type="radio" name="q69" value="a"> Resolver nombres a IP</label>
+  <label><input type="radio" name="q69" value="b"> Resolver IP a nombres</label>
+  <label><input type="radio" name="q69" value="c"> Alias de dominio</label>
+  <label><input type="radio" name="q69" value="d"> Redirigir consultas</label>
+</div>
+
+<div class="question" id="q70">
+  <div class="qtext">70. ¿Qué comando en CentOS 7 reinicia el servicio DNS BIND?</div>
+  <label><input type="radio" name="q70" value="a"> systemctl restart named</label>
+  <label><input type="radio" name="q70" value="b"> service bind restart</label>
+  <label><input type="radio" name="q70" value="c"> restart named.service</label>
+  <label><input type="radio" name="q70" value="d"> namedctl reload</label>
+</div>
+
+<div class="question" id="q71">
+  <div class="qtext">71. Verdadero / Falso: Las redes privadas definidas por la RFC1918 son enrutables en Internet.</div>
+  <label><input type="radio" name="q71" value="v"> Verdadero</label>
+  <label><input type="radio" name="q71" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q72">
+  <div class="qtext">72. ¿Qué tipo de registro DNS define el servidor de correo de un dominio?</div>
+  <label><input type="radio" name="q72" value="a"> MX</label>
+  <label><input type="radio" name="q72" value="b"> CNAME</label>
+  <label><input type="radio" name="q72" value="c"> NS</label>
+  <label><input type="radio" name="q72" value="d"> A</label>
+</div>
+
+<div class="question" id="q73">
+  <div class="qtext">73. ¿Qué comando de Windows muestra las interfaces de red y sus direcciones IP?</div>
+  <label><input type="radio" name="q73" value="a"> netstat -r</label>
+  <label><input type="radio" name="q73" value="b"> ipconfig</label>
+  <label><input type="radio" name="q73" value="c"> ping -a</label>
+  <label><input type="radio" name="q73" value="d"> tracert</label>
+</div>
+
+<div class="question" id="q74">
+  <div class="qtext">74. Verdadero / Falso: El archivo “/etc/named.conf” define las zonas que administra BIND.</div>
+  <label><input type="radio" name="q74" value="v"> Verdadero</label>
+  <label><input type="radio" name="q74" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q75">
+  <div class="qtext">75. ¿Qué ventaja principal ofrece NAT para la seguridad de red?</div>
+  <label><input type="radio" name="q75" value="a"> Filtra tráfico malicioso automáticamente</label>
+  <label><input type="radio" name="q75" value="b"> Oculta las direcciones IP internas</label>
+  <label><input type="radio" name="q75" value="c"> Bloquea el acceso HTTPS</label>
+  <label><input type="radio" name="q75" value="d"> Elimina la necesidad de firewall</label>
+</div>
+
+<div class="question" id="q76">
+  <div class="qtext">76. En DHCP, ¿qué mensaje envía un cliente para solicitar renovación de dirección?</div>
+  <label><input type="radio" name="q76" value="a"> DHCPREQUEST</label>
+  <label><input type="radio" name="q76" value="b"> DHCPDISCOVER</label>
+  <label><input type="radio" name="q76" value="c"> DHCPOFFER</label>
+  <label><input type="radio" name="q76" value="d"> DHCPACK</label>
+</div>
+
+<div class="question" id="q77">
+  <div class="qtext">77. Verdadero / Falso: RRAS es exclusivo para sistemas Linux.</div>
+  <label><input type="radio" name="q77" value="v"> Verdadero</label>
+  <label><input type="radio" name="q77" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q78">
+  <div class="qtext">78. ¿Qué registro DNS se utiliza para crear un alias de otro nombre de dominio?</div>
+  <label><input type="radio" name="q78" value="a"> CNAME</label>
+  <label><input type="radio" name="q78" value="b"> NS</label>
+  <label><input type="radio" name="q78" value="c"> PTR</label>
+  <label><input type="radio" name="q78" value="d"> SOA</label>
+</div>
+
+<div class="question" id="q79">
+  <div class="qtext">79. Verdadero / Falso: En NAT dinámica, una IP pública se asigna temporalmente de un grupo disponible.</div>
+  <label><input type="radio" name="q79" value="v"> Verdadero</label>
+  <label><input type="radio" name="q79" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q80">
+  <div class="qtext">80. ¿Qué comando permite verificar si el servicio “named” está activo en Linux?</div>
+  <label><input type="radio" name="q80" value="a"> systemctl status named</label>
+  <label><input type="radio" name="q80" value="b"> service named test</label>
+  <label><input type="radio" name="q80" value="c"> chkconfig named status</label>
+  <label><input type="radio" name="q80" value="d"> dnsstat</label>
+</div>
+<div class="question" id="q81">
+  <div class="qtext">81. ¿Qué directiva de configuración en Apache determina el nombre del host que el servidor usa para identificarse (útil para errores y redirecciones)?</div>
+  <label><input type="radio" name="q81" value="a"> ServerName</label>
+  <label><input type="radio" name="q81" value="b"> DocumentRoot</label>
+  <label><input type="radio" name="q81" value="c"> Listen</label>
+  <label><input type="radio" name="q81" value="d"> VirtualHost</label>
+</div>
+
+<div class="question" id="q82">
+  <div class="qtext">82. Verdadero / Falso: El protocolo FTP utiliza un solo canal de conexión para datos y comandos.</div>
+  <label><input type="radio" name="q82" value="v"> Verdadero</label>
+  <label><input type="radio" name="q82" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q83">
+  <div class="qtext">83. ¿Qué modo FTP es el más compatible con firewalls y NAT, ya que el cliente inicia la conexión de datos?</div>
+  <label><input type="radio" name="q83" value="a"> Activo (PORT)</label>
+  <label><input type="radio" name="q83" value="b"> Pasivo (PASV)</label>
+  <label><input type="radio" name="q83" value="c"> Secure</label>
+  <label><input type="radio" name="q83" value="d"> Anónimo</label>
+</div>
+
+<div class="question" id="q84">
+  <div class="qtext">84. ¿Cuál es el puerto de control (comandos) predeterminado de FTP?</div>
+  <label><input type="radio" name="q84" value="a"> 20</label>
+  <label><input type="radio" name="q84" value="b"> 21</label>
+  <label><input type="radio" name="q84" value="c"> 22</label>
+  <label><input type="radio" name="q84" value="d"> 23</label>
+</div>
+
+<div class="question" id="q85">
+  <div class="qtext">85. ¿Qué directiva en vsftpd permite o deniega la escritura (subida de archivos)?</div>
+  <label><input type="radio" name="q85" value="a"> local_enable</label>
+  <label><input type="radio" name="q85" value="b"> anonymous_enable</label>
+  <label><input type="radio" name="q85" value="c"> write_enable</label>
+  <label><input type="radio" name="q85" value="d"> ftpd_banner</label>
+</div>
+
+<div class="question" id="q86">
+  <div class="qtext">86. ¿Qué archivo en vsftpd se utiliza para prohibir o permitir el acceso a usuarios específicos?</div>
+  <label><input type="radio" name="q86" value="a"> /etc/vsftpd.users</label>
+  <label><input type="radio" name="q86" value="b"> /etc/vsftpd/user_list</label>
+  <label><input type="radio" name="q86" value="c"> /etc/ftpusers</label>
+  <label><input type="radio" name="q86" value="d"> /var/log/vsftpd.log</label>
+</div>
+
+<div class="question" id="q87">
+  <div class="qtext">87. ¿Qué se utiliza en vsftpd para confinar a los usuarios a su directorio home (chroot)?</div>
+  <label><input type="radio" name="q87" value="a"> chroot_list_enable</label>
+  <label><input type="radio" name="q87" value="b"> home_folder_only</label>
+  <label><input type="radio" name="q87" value="c"> secure_users_enable</label>
+  <label><input type="radio" name="q87" value="d"> restrict_to_home</label>
+</div>
+
+<div class="question" id="q88">
+  <div class="qtext">88. ¿Qué puerto utiliza FTPS (FTP seguro con TLS/SSL)?</div>
+  <label><input type="radio" name="q88" value="a"> 21 (control) y 990 (datos)</label>
+  <label><input type="radio" name="q88" value="b"> 21 (control) y 20 (datos)</label>
+  <label><input type="radio" name="q88" value="c"> 22</label>
+  <label><input type="radio" name="q88" value="d"> 443</label>
+</div>
+
+<div class="question" id="q89">
+  <div class="qtext">89. Verdadero / Falso: SFTP es una extensión de FTP que usa SSH para cifrado.</div>
+  <label><input type="radio" name="q89" value="v"> Verdadero</label>
+  <label><input type="radio" name="q89" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q90">
+  <div class="qtext">90. ¿Qué módulo de Apache debe cargarse para usar Virtual Hosts por nombre?</div>
+  <label><input type="radio" name="q90" value="a"> mod_alias</label>
+  <label><input type="radio" name="q90" value="b"> mod_vhost</label>
+  <label><input type="radio" name="q90" value="c"> mod_ssl</label>
+  <label><input type="radio" name="q90" value="d"> mod_rewrite</label>
+</div>
+
+<div class="question" id="q91">
+  <div class="qtext">91. ¿Qué etiqueta HTML se utiliza para definir el directorio base de un Virtual Host en Apache?</div>
+  <label><input type="radio" name="q91" value="a"> DocumentRoot</label>
+  <label><input type="radio" name="q91" value="b"> ServerRoot</label>
+  <label><input type="radio" name="q91" value="c"> WebRoot</label>
+  <label><input type="radio" name="q91" value="d"> Directory</label>
+</div>
+
+<div class="question" id="q92">
+  <div class="qtext">92. ¿Qué directiva de Apache se utiliza para redirigir todo el tráfico HTTP (puerto 80) a HTTPS (puerto 443)?</div>
+  <label><input type="radio" name="q92" value="a"> Redirect 301</label>
+  <label><input type="radio" name="q92" value="b"> SSLEngine On</label>
+  <label><input type="radio" name="q92" value="c"> RewriteEngine On</label>
+  <label><input type="radio" name="q92" value="d"> ForceSecure</label>
+</div>
+
+<div class="question" id="q93">
+  <div class="qtext">93. Verdadero / Falso: Una Autoridad Certificadora (CA) emite certificados digitales para servidores web.</div>
+  <label><input type="radio" name="q93" value="v"> Verdadero</label>
+  <label><input type="radio" name="q93" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q94">
+  <div class="qtext">94. ¿Cuál es el puerto por defecto para el protocolo SFTP?</div>
+  <label><input type="radio" name="q94" value="a"> 21</label>
+  <label><input type="radio" name="q94" value="b"> 22 (SSH)</label>
+  <label><input type="radio" name="q94" value="c"> 23</label>
+  <label><input type="radio" name="q94" value="d"> 990</label>
+</div>
+
+<div class="question" id="q95">
+  <div class="qtext">95. ¿Qué directiva se usa en vsftpd para la ruta del archivo de registro de transferencias?</div>
+  <label><input type="radio" name="q95" value="a"> log_file</label>
+  <label><input type="radio" name="q95" value="b"> xferlog_file</label>
+  <label><input type="radio" name="q95" value="c"> ftp_log_path</label>
+  <label><input type="radio" name="q95" value="d"> transfer_log_enable</label>
+</div>
+
+<div class="question" id="q96">
+  <div class="qtext">96. ¿Qué directiva de configuración en Apache define los Virtual Hosts?</div>
+  <label><input type="radio" name="q96" value="a"> Listen 80</label>
+  <label><input type="radio" name="q96" value="b"> ServerName</label>
+  <label><input type="radio" name="q96" value="c"> `<VirtualHost>`</label>
+  <label><input type="radio" name="q96" value="d"> DocumentRoot</label>
+</div>
+
+<div class="question" id="q97">
+  <div class="qtext">97. Verdadero / Falso: La directiva `Listen` en Apache especifica el puerto y la interfaz en la que el servidor debe aceptar peticiones.</div>
+  <label><input type="radio" name="q97" value="v"> Verdadero</label>
+  <label><input type="radio" name="q97" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q98">
+  <div class="qtext">98. ¿Cuál es el proceso (servicio) de servidor web más común utilizado con HTTP/HTTPS?</div>
+  <label><input type="radio" name="q98" value="a"> named</label>
+  <label><input type="radio" name="q98" value="b"> httpd/apache2</label>
+  <label><input type="radio" name="q98" value="c"> dhcpd</label>
+  <label><input type="radio" name="q98" value="d"> vsftpd</label>
+</div>
+
+<div class="question" id="q99">
+  <div class="qtext">99. ¿Qué se utiliza en BIND para mantener la coherencia de los datos de zona entre el maestro y los esclavos?</div>
+  <label><input type="radio" name="q99" value="a"> Serial number (Número de Serie)</label>
+  <label><input type="radio" name="q99" value="b"> Time To Live (TTL)</label>
+  <label><input type="radio" name="q99" value="c"> Refresh rate</label>
+  <label><input type="radio" name="q99" value="d"> NS record</label>
+</div>
+
+<div class="question" id="q100">
+  <div class="qtext">100. ¿Qué se utiliza en vsftpd para establecer un mensaje de bienvenida a los usuarios?</div>
+  <label><input type="radio" name="q100" value="a"> ftpd_banner</label>
+  <label><input type="radio" name="q100" value="b"> welcome_message</label>
+  <label><input type="radio" name="q100" value="c"> motd_enable</label>
+  <label><input type="radio" name="q100" value="d"> banner_text</label>
+</div>
+
+<div class="question" id="q101">
+  <div class="qtext">101. ¿Qué opción en vsftpd permite a los usuarios locales acceder al servidor?</div>
+  <label><input type="radio" name="q101" value="a"> local_enable</label>
+  <label><input type="radio" name="q101" value="b"> anonymous_enable</label>
+  <label><input type="radio" name="q101" value="c"> user_access</label>
+  <label><input type="radio" name="q101" value="d"> write_enable</label>
+</div>
+
+<div class="question" id="q102">
+  <div class="qtext">102. ¿Cuál es el registro de DNS principal que contiene la información de contacto y parámetros de tiempo de la zona?</div>
+  <label><input type="radio" name="q102" value="a"> NS</label>
+  <label><input type="radio" name="q102" value="b"> MX</label>
+  <label><input type="radio" name="q102" value="c"> SOA</label>
+  <label><input type="radio" name="q102" value="d"> A</label>
+</div>
+
+<div class="question" id="q103">
+  <div class="qtext">103. ¿Qué método de asignación en DHCP requiere una entrada manual en el servidor para una MAC específica?</div>
+  <label><input type="radio" name="q103" value="a"> Dinámica</label>
+  <label><input type="radio" name="q103" value="b"> Automática</label>
+  <label><input type="radio" name="q103" value="c"> Reserva (Asignación manual)</label>
+  <label><input type="radio" name="q103" value="d"> Por defecto</label>
+</div>
+
+<div class="question" id="q104">
+  <div class="qtext">104. Verdadero / Falso: El modo pasivo de FTP es más difícil de configurar a través de un firewall que el modo activo.</div>
+  <label><input type="radio" name="q104" value="v"> Verdadero</label>
+  <label><input type="radio" name="q104" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q105">
+  <div class="qtext">105. ¿Qué directiva de Apache permite restringir el acceso a un directorio basándose en la IP de origen?</div>
+  <label><input type="radio" name="q105" value="a"> Require ip</label>
+  <label><input type="radio" name="q105" value="b"> Deny from</label>
+  <label><input type="radio" name="q105" value="c"> Order allow,deny</label>
+  <label><input type="radio" name="q105" value="d"> AccessControl</label>
+</div>
+
+<div class="question" id="q106">
+  <div class="qtext">106. ¿Cuál es la principal desventaja de la NAT estática?</div>
+  <label><input type="radio" name="q106" value="a"> Alto consumo de CPU</label>
+  <label><input type="radio" name="q106" value="b"> No conserva direcciones IP públicas</label>
+  <label><input type="radio" name="q106" value="c"> Requiere DNS dinámico</label>
+  <label><input type="radio" name="q106" value="d"> Baja velocidad de transferencia</label>
+</div>
+
+<div class="question" id="q107">
+  <div class="qtext">107. ¿Qué se utiliza en vsftpd para limitar la velocidad de transferencia de datos?</div>
+  <label><input type="radio" name="q107" value="a"> throttle_rate</label>
+  <label><input type="radio" name="q107" value="b"> max_bandwidth</label>
+  <label><input type="radio" name="q107" value="c"> anon_max_rate / local_max_rate</label>
+  <label><input type="radio" name="q107" value="d"> speed_limit</label>
+</div>
+
+<div class="question" id="q108">
+  <div class="qtext">108. ¿Qué opción en BIND se utiliza para configurar los servidores DNS de reenvío (forwarders)?</div>
+  <label><input type="radio" name="q108" value="a"> redirectors</label>
+  <label><input type="radio" name="q108" value="b"> masters</label>
+  <label><input type="radio" name="q108" value="c"> forwarders</label>
+  <label><input type="radio" name="q108" value="d"> secondaries</label>
+</div>
+
+<div class="question" id="q109">
+  <div class="qtext">109. ¿Cuál de estos es un tipo de Virtual Host que permite a un solo servidor web servir múltiples dominios en la misma IP y puerto?</div>
+  <label><input type="radio" name="q109" value="a"> Basado en IP</label>
+  <label><input type="radio" name="q109" value="b"> Basado en puerto</label>
+  <label><input type="radio" name="q109" value="c"> Basado en nombre</label>
+  <label><input type="radio" name="q109" value="d"> Basado en directorio</label>
+</div>
+
+<div class="question" id="q110">
+  <div class="qtext">110. Verdadero / Falso: La directiva `ServerAlias` en Apache permite definir nombres alternativos para un Virtual Host.</div>
+  <label><input type="radio" name="q110" value="v"> Verdadero</label>
+  <label><input type="radio" name="q110" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q111">
+  <div class="qtext">111. ¿Qué directiva de configuración en Apache es esencial para configurar un Virtual Host basado en nombre?</div>
+  <label><input type="radio" name="q111" value="a"> NameVirtualHost</label>
+  <label><input type="radio" name="q111" value="b"> ServerName</label>
+  <label><input type="radio" name="q111" value="c"> VirtualHostName</label>
+  <label><input type="radio" name="q111" value="d"> HostHeader</label>
+</div>
+
+<div class="question" id="q112">
+  <div class="qtext">112. ¿Qué tecnología cifra el tráfico entre el servidor y el cliente en HTTPS?</div>
+  <label><input type="radio" name="q112" value="a"> SSH</label>
+  <label><input type="radio" name="q112" value="b"> FTP</label>
+  <label><input type="radio" name="q112" value="c"> SSL/TLS</label>
+  <label><input type="radio" name="q112" value="d"> NAT</label>
+</div>
+
+<div class="question" id="q113">
+  <div class="qtext">113. ¿Qué protocolo es más seguro para la transferencia de archivos, ya que encapsula FTP dentro de una conexión SSH?</div>
+  <label><input type="radio" name="q113" value="a"> FTPS</label>
+  <label><input type="radio" name="q113" value="b"> SFTP</label>
+  <label><input type="radio" name="q113" value="c"> SCP</label>
+  <label><input type="radio" name="q113" value="d"> TFTP</label>
+</div>
+
+<div class="question" id="q114">
+  <div class="qtext">114. ¿Qué comando Linux permite verificar la sintaxis del archivo de configuración de BIND (named)?</div>
+  <label><input type="radio" name="q114" value="a"> named-checkconfig</label>
+  <label><input type="radio" name="q114" value="b"> named-checkzone</label>
+  <label><input type="radio" name="q114" value="c"> bind-test</label>
+  <label><input type="radio" name="q114" value="d"> dns-lint</label>
+</div>
+
+<div class="question" id="q115">
+  <div class="qtext">115. ¿Qué directiva de vsftpd se usa para configurar la lista de usuarios chroot?</div>
+  <label><input type="radio" name="q115" value="a"> chroot_local_user</label>
+  <label><input type="radio" name="q115" value="b"> chroot_list_file</label>
+  <label><input type="radio" name="q115" value="c"> secure_chroot_dir</label>
+  <label><input type="radio" name="q115" value="d"> userlist_file</label>
+</div>
+
+<div class="question" id="q116">
+  <div class="qtext">116. Verdadero / Falso: Un Virtual Host basado en IP requiere que el servidor web tenga múltiples direcciones IP configuradas.</div>
+  <label><input type="radio" name="q116" value="v"> Verdadero</label>
+  <label><input type="radio" name="q116" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q117">
+  <div class="qtext">117. ¿Qué tipo de NAT permite la comunicación bidireccional (de Internet a la red privada) sin el uso de PAT?</div>
+  <label><input type="radio" name="q117" value="a"> NAT estática</label>
+  <label><input type="radio" name="q117" value="b"> NAT dinámica con sobrecarga</label>
+  <label><input type="radio" name="q117" value="c"> NAT dinámica sin sobrecarga</label>
+  <label><input type="radio" name="q117" value="d"> NAT de puerto</label>
+</div>
+
+<div class="question" id="q118">
+  <div class="qtext">118. ¿Qué comando Linux se utiliza para verificar la sintaxis de un archivo de zona en BIND?</div>
+  <label><input type="radio" name="q118" value="a"> named-checkconfig</label>
+  <label><input type="radio" name="q118" value="b"> named-checkzone</label>
+  <label><input type="radio" name="q118" value="c"> dig</label>
+  <label><input type="radio" name="q118" value="d"> rndc</label>
+</div>
+
+<div class="question" id="q119">
+  <div class="qtext">119. ¿Cuál de estas es una directiva fundamental en la configuración del servidor Apache?</div>
+  <label><input type="radio" name="q119" value="a"> ServerRoot</label>
+  <label><input type="radio" name="q119" value="b"> FTPUser</label>
+  <label><input type="radio" name="q119" value="c"> DNSServer</label>
+  <label><input type="radio" name="q119" value="d"> DHCPLease</label>
+</div>
+
+<div class="question" id="q120">
+  <div class="qtext">120. ¿Qué comando Linux se utiliza para recargar la configuración de vsftpd sin detener el servicio?</div>
+  <label><input type="radio" name="q120" value="a"> systemctl reload vsftpd</label>
+  <label><input type="radio" name="q120" value="b"> service vsftpd reload</label>
+  <label><input type="radio" name="q120" value="c"> vsftpd -reload</label>
+  <label><input type="radio" name="q120" value="d"> killall -HUP vsftpd</label>
+</div>
+
+<div class="question" id="q121">
+  <div class="qtext">121. ¿Qué es un "Pool" en la configuración DHCP?</div>
+  <label><input type="radio" name="q121" value="a"> La lista de MACs prohibidas</label>
+  <label><input type="radio" name="q121" value="b"> El rango de direcciones IP que se pueden arrendar</label>
+  <label><input type="radio" name="q121" value="c"> El servidor de correo de la red</label>
+  <label><input type="radio" name="q121" value="d"> La dirección de broadcast</label>
+</div>
+
+<div class="question" id="q122">
+  <div class="qtext">122. Verdadero / Falso: En una zona DNS inversa, el registro más importante es el CNAME.</div>
+  <label><input type="radio" name="q122" value="v"> Verdadero</label>
+  <label><input type="radio" name="q122" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q123">
+  <div class="qtext">123. ¿Cuál es el puerto de datos predeterminado de FTP en modo activo?</div>
+  <label><input type="radio" name="q123" value="a"> 20</label>
+  <label><input type="radio" name="q123" value="b"> 21</label>
+  <label><input type="radio" name="q123" value="c"> 22</label>
+  <label><input type="radio" name="q123" value="d"> 23</label>
+</div>
+
+<div class="question" id="q124">
+  <div class="qtext">124. ¿Qué protocolo es el sucesor de SSL y se utiliza para asegurar HTTPS?</div>
+  <label><input type="radio" name="q124" value="a"> FTPS</label>
+  <label><input type="radio" name="q124" value="b"> TLS</label>
+  <label><input type="radio" name="q124" value="c"> SSH</label>
+  <label><input type="radio" name="q124" value="d"> IPSEC</label>
+</div>
+
+<div class="question" id="q125">
+  <div class="qtext">125. ¿Qué directiva de Apache se utiliza para especificar el archivo de la clave privada SSL?</div>
+  <label><input type="radio" name="q125" value="a"> SSLCertificateFile</label>
+  <label><input type="radio" name="q125" value="b"> SSLCertificateKeyFile</label>
+  <label><input type="radio" name="q125" value="c"> SSLLocalKey</label>
+  <label><input type="radio" name="q125" value="d"> SSLCryptKeyFile</label>
+</div>
+
+<div class="question" id="q126">
+  <div class="qtext">126. Verdadero / Falso: El modo pasivo de FTP es el preferido en la mayoría de los casos ya que funciona mejor con la mayoría de las configuraciones de firewall de cliente.</div>
+  <label><input type="radio" name="q126" value="v"> Verdadero</label>
+  <label><input type="radio" name="q126" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q127">
+  <div class="qtext">127. ¿Qué tipo de NAT permite que un host interno sea accesible desde Internet sin NAT, usando una IP pública dedicada?</div>
+  <label><input type="radio" name="q127" value="a"> NAT Dinámica</label>
+  <label><input type="radio" name="q127" value="b"> NAT Estática</label>
+  <label><input type="radio" name="q127" value="c"> PAT</label>
+  <label><input type="radio" name="q127" value="d"> DNAT con puerto aleatorio</label>
+</div>
+
+<div class="question" id="q128">
+  <div class="qtext">128. ¿Qué protocolo utiliza DNS para la transferencia de zonas?</div>
+  <label><input type="radio" name="q128" value="a"> UDP</label>
+  <label><input type="radio" name="q128" value="b"> TCP</label>
+  <label><input type="radio" name="q128" value="c"> ICMP</label>
+  <label><input type="radio" name="q128" value="d"> SCTP</label>
+</div>
+
+<div class="question" id="q129">
+  <div class="qtext">129. ¿Qué directiva de configuración de Apache define el administrador del servidor (para emails de error)?</div>
+  <label><input type="radio" name="q129" value="a"> ServerAdmin</label>
+  <label><input type="radio" name="q129" value="b"> Webmaster</label>
+  <label><input type="radio" name="q129" value="c"> AdminEmail</label>
+  <label><input type="radio" name="q129" value="d"> ContactPerson</label>
+</div>
+
+<div class="question" id="q130">
+  <div class="qtext">130. ¿Qué directiva de vsftpd se usa para configurar la ubicación del directorio donde se confinan los usuarios?</div>
+  <label><input type="radio" name="q130" value="a"> chroot_local_user</label>
+  <label><input type="radio" name="q130" value="b"> secure_chroot_dir</label>
+  <label><input type="radio" name="q130" value="c"> anon_root</label>
+  <label><input type="radio" name="q130" value="d"> local_root</label>
+</div>
+<div class="question" id="q131">
+  <div class="qtext">131. ¿Qué protocolo se usa para enviar correos electrónicos desde un cliente al servidor?</div>
+  <label><input type="radio" name="q131" value="a"> SMTP</label>
+  <label><input type="radio" name="q131" value="b"> POP3</label>
+  <label><input type="radio" name="q131" value="c"> IMAP</label>
+  <label><input type="radio" name="q131" value="d"> HTTP</label>
+</div>
+
+<div class="question" id="q132">
+  <div class="qtext">132. Verdadero / Falso: Un dominio puede tener varios registros A apuntando a diferentes IPs.</div>
+  <label><input type="radio" name="q132" value="v"> Verdadero</label>
+  <label><input type="radio" name="q132" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q133">
+  <div class="qtext">133. ¿Qué archivo registra los eventos de concesión de direcciones en un servidor DHCP?</div>
+  <label><input type="radio" name="q133" value="a"> dhcpd.leases</label>
+  <label><input type="radio" name="q133" value="b"> dhcpd.log</label>
+  <label><input type="radio" name="q133" value="c"> leases.conf</label>
+  <label><input type="radio" name="q133" value="d"> dhcpd.status</label>
+</div>
+
+<div class="question" id="q134">
+  <div class="qtext">134. Verdadero / Falso: El protocolo DHCP opera sobre UDP.</div>
+  <label><input type="radio" name="q134" value="v"> Verdadero</label>
+  <label><input type="radio" name="q134" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q135">
+  <div class="qtext">135. ¿Qué parámetro de configuración de Apache define el directorio raíz del sitio web?</div>
+  <label><input type="radio" name="q135" value="a"> DocumentRoot</label>
+  <label><input type="radio" name="q135" value="b"> ServerRoot</label>
+  <label><input type="radio" name="q135" value="c"> DirectoryRoot</label>
+  <label><input type="radio" name="q135" value="d"> WebRoot</label>
+</div>
+
+<div class="question" id="q136">
+  <div class="qtext">136. Verdadero / Falso: Los servidores FTP pueden usar autenticación anónima o basada en usuarios locales.</div>
+  <label><input type="radio" name="q136" value="v"> Verdadero</label>
+  <label><input type="radio" name="q136" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q137">
+  <div class="qtext">137. ¿Qué opción de configuración DHCP indica el tiempo máximo de concesión?</div>
+  <label><input type="radio" name="q137" value="a"> max-lease-time</label>
+  <label><input type="radio" name="q137" value="b"> default-lease-time</label>
+  <label><input type="radio" name="q137" value="c"> dhcp-time-limit</label>
+  <label><input type="radio" name="q137" value="d"> timeout-limit</label>
+</div>
+
+<div class="question" id="q138">
+  <div class="qtext">138. Verdadero / Falso: El puerto 21 se utiliza para el control de sesiones FTP.</div>
+  <label><input type="radio" name="q138" value="v"> Verdadero</label>
+  <label><input type="radio" name="q138" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q139">
+  <div class="qtext">139. ¿Qué archivo contiene los certificados SSL instalados en CentOS por defecto?</div>
+  <label><input type="radio" name="q139" value="a"> /etc/pki/tls/certs/</label>
+  <label><input type="radio" name="q139" value="b"> /etc/ssl/conf/</label>
+  <label><input type="radio" name="q139" value="c"> /usr/local/certs/</label>
+  <label><input type="radio" name="q139" value="d"> /opt/httpd/tls/</label>
+</div>
+
+<div class="question" id="q140">
+  <div class="qtext">140. Verdadero / Falso: NAT Overload es otro nombre para PAT (Port Address Translation).</div>
+  <label><input type="radio" name="q140" value="v"> Verdadero</label>
+  <label><input type="radio" name="q140" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q141"> 
+  <div class="qtext">141. ¿Qué archivo registra las concesiones (leases) entregadas por un servidor DHCP?</div> 
+  <label><input type="radio" name="q141" value="a"> /var/lib/dhcpd/dhcpd.leases</label> 
+  <label><input type="radio" name="q141" value="b"> /etc/dhcp/dhcpd.conf</label> 
+  <label><input type="radio" name="q141" value="c"> /etc/dhcp/leases.conf</label> 
+  <label><input type="radio" name="q141" value="d"> /var/log/dhcp.leases</label> 
+</div> 
+
+<div class="question" id="q142"> 
+  <div class="qtext">142. Verdadero / Falso: El protocolo DHCP utiliza el puerto 67 en el servidor y 68 en el cliente.</div> 
+  <label><input type="radio" name="q142" value="v"> Verdadero</label> 
+  <label><input type="radio" name="q142" value="f"> Falso</label> 
+</div> 
+
+<div class="question" id="q143"> 
+  <div class="qtext">143. ¿Qué comando permite reiniciar el servicio DHCP en CentOS 7?</div> 
+  <label><input type="radio" name="q143" value="a"> systemctl restart dhcpd</label> 
+  <label><input type="radio" name="q143" value="b"> service dhcp restart</label> 
+  <label><input type="radio" name="q143" value="c"> dhcp --reload</label> 
+  <label><input type="radio" name="q143" value="d"> dhcpd restart.conf</label> 
+</div> 
+
+<div class="question" id="q144"> 
+  <div class="qtext">144. Verdadero / Falso: El servicio Apache se ejecuta por defecto en el puerto 8080.</div> 
+  <label><input type="radio" name="q144" value="v"> Verdadero</label> 
+  <label><input type="radio" name="q144" value="f"> Falso</label> 
+</div> 
+
+<div class="question" id="q145"> 
+  <div class="qtext">145. ¿Qué comando muestra el estado actual del servicio Apache?</div> 
+  <label><input type="radio" name="q145" value="a"> systemctl status httpd</label> 
+  <label><input type="radio" name="q145" value="b"> apachectl --running</label> 
+  <label><input type="radio" name="q145" value="c"> httpd --list</label> 
+  <label><input type="radio" name="q145" value="d"> service http status</label> 
+</div> 
+
+<div class="question" id="q146"> 
+  <div class="qtext">146. Verdadero / Falso: En un archivo de configuración de Apache, la directiva “DocumentRoot” indica la carpeta principal del sitio web.</div> 
+  <label><input type="radio" name="q146" value="v"> Verdadero</label> 
+  <label><input type="radio" name="q146" value="f"> Falso</label> 
+</div> 
+
+<div class="question" id="q147"> 
+  <div class="qtext">147. ¿Cuál es el nombre del servicio FTP seguro basado en SSL/TLS?</div> 
+  <label><input type="radio" name="q147" value="a"> FTPS</label> 
+  <label><input type="radio" name="q147" value="b"> SFTP</label> 
+  <label><input type="radio" name="q147" value="c"> SCP</label> 
+  <label><input type="radio" name="q147" value="d"> HTTPS-FTP</label> 
+</div> 
+
+<div class="question" id="q148"> 
+  <div class="qtext">148. Verdadero / Falso: En el modo pasivo de FTP, el cliente inicia las conexiones de datos.</div> 
+  <label><input type="radio" name="q148" value="v"> Verdadero</label> 
+  <label><input type="radio" name="q148" value="f"> Falso</label> 
+</div> 
+
+<div class="question" id="q149"> 
+  <div class="qtext">149. ¿Qué archivo en Linux almacena la configuración de vsftpd?</div> 
+  <label><input type="radio" name="q149" value="a"> /etc/vsftpd/vsftpd.conf</label> 
+  <label><input type="radio" name="q149" value="b"> /etc/ftp.conf</label> 
+  <label><input type="radio" name="q149" value="c"> /usr/ftp/config.ini</label> 
+  <label><input type="radio" name="q149" value="d"> /var/ftp/conf.d</label> 
+</div> 
+
+<div class="question" id="q150"> 
+  <div class="qtext">150. Verdadero / Falso: El archivo xferlog_file define el archivo de registro de transferencias en vsftpd.</div> 
+  <label><input type="radio" name="q150" value="v"> Verdadero</label> 
+  <label><input type="radio" name="q150" value="f"> Falso</label> 
+</div> 
+
+<div class="question" id="q151"> 
+  <div class="qtext">151. ¿Cuál de los siguientes protocolos es utilizado por OpenVPN?</div> 
+  <label><input type="radio" name="q151" value="a"> UDP o TCP</label> 
+  <label><input type="radio" name="q151" value="b"> ICMP</label> 
+  <label><input type="radio" name="q151" value="c"> ARP</label> 
+  <label><input type="radio" name="q151" value="d"> HTTP</label> 
+</div> 
+
+<div class="question" id="q152"> 
+  <div class="qtext">152. Verdadero / Falso: OpenVPN permite el cifrado de extremo a extremo entre el cliente y el servidor.</div> 
+  <label><input type="radio" name="q152" value="v"> Verdadero</label> 
+  <label><input type="radio" name="q152" value="f"> Falso</label> 
+</div> 
+
+<div class="question" id="q153"> 
+  <div class="qtext">153. ¿Qué comando permite habilitar un servicio en el arranque del sistema en CentOS?</div> 
+  <label><input type="radio" name="q153" value="a"> systemctl enable nombre_servicio</label> 
+  <label><input type="radio" name="q153" value="b"> chkconfig start nombre_servicio</label> 
+  <label><input type="radio" name="q153" value="c"> enablectl nombre_servicio</label> 
+  <label><input type="radio" name="q153" value="d"> service add nombre_servicio</label> 
+</div> 
+
+<div class="question" id="q154"> 
+  <div class="qtext">154. Verdadero / Falso: El comando “iptables” se utiliza para gestionar reglas del cortafuegos en Linux.</div> 
+  <label><input type="radio" name="q154" value="v"> Verdadero</label> 
+  <label><input type="radio" name="q154" value="f"> Falso</label> 
+</div> 
+
+<div class="question" id="q155"> 
+  <div class="qtext">155. ¿Qué capa del modelo OSI corresponde al protocolo HTTP?</div> 
+  <label><input type="radio" name="q155" value="a"> Capa de aplicación</label> 
+  <label><input type="radio" name="q155" value="b"> Capa de red</label> 
+  <label><input type="radio" name="q155" value="c"> Capa de transporte</label> 
+  <label><input type="radio" name="q155" value="d"> Capa física</label> 
+</div> 
+
+<div class="question" id="q156"> 
+  <div class="qtext">156. Verdadero / Falso: El protocolo TCP garantiza la entrega de los paquetes de datos.</div> 
+  <label><input type="radio" name="q156" value="v"> Verdadero</label> 
+  <label><input type="radio" name="q156" value="f"> Falso</label> 
+</div> 
+
+<div class="question" id="q157"> 
+  <div class="qtext">157. ¿Qué puerto utiliza el servicio HTTPS?</div> 
+  <label><input type="radio" name="q157" value="a"> 443</label> 
+  <label><input type="radio" name="q157" value="b"> 80</label> 
+  <label><input type="radio" name="q157" value="c"> 21</label> 
+  <label><input type="radio" name="q157" value="d"> 22</label> 
+</div> 
+
+<div class="question" id="q158"> 
+  <div class="qtext">158. Verdadero / Falso: Los certificados SSL se utilizan para autenticar la identidad del servidor.</div> 
+  <label><input type="radio" name="q158" value="v"> Verdadero</label> 
+  <label><input type="radio" name="q158" value="f"> Falso</label> 
+</div> 
+
+<div class="question" id="q159"> 
+  <div class="qtext">159. ¿Qué tipo de registro DNS se usa para asociar un dominio a una dirección IPv6?</div> 
+  <label><input type="radio" name="q159" value="a"> AAAA</label> 
+  <label><input type="radio" name="q159" value="b"> A</label> 
+  <label><input type="radio" name="q159" value="c"> CNAME</label> 
+  <label><input type="radio" name="q159" value="d"> PTR</label> 
+</div> 
+
+<div class="question" id="q160"> 
+  <div class="qtext">160. Verdadero / Falso: Un registro CNAME permite asociar un dominio como alias de otro.</div> 
+  <label><input type="radio" name="q160" value="v"> Verdadero</label> 
+  <label><input type="radio" name="q160" value="f"> Falso</label> 
+</div>
+
+<div class="question" id="q161">
+  <div class="qtext">161. ¿Qué tipo de registro DNS se utiliza para definir el servidor de correo de un dominio?</div>
+  <label><input type="radio" name="q161" value="a"> MX</label>
+  <label><input type="radio" name="q161" value="b"> TXT</label>
+  <label><input type="radio" name="q161" value="c"> SRV</label>
+  <label><input type="radio" name="q161" value="d"> CNAME</label>
+</div>
+
+<div class="question" id="q162">
+  <div class="qtext">162. Verdadero / Falso: Los registros MX siempre deben apuntar a un nombre de dominio, no a una dirección IP.</div>
+  <label><input type="radio" name="q162" value="v"> Verdadero</label>
+  <label><input type="radio" name="q162" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q163">
+  <div class="qtext">163. ¿Cuál es el archivo principal de configuración de BIND en Linux?</div>
+  <label><input type="radio" name="q163" value="a"> /etc/named.conf</label>
+  <label><input type="radio" name="q163" value="b"> /etc/dns.conf</label>
+  <label><input type="radio" name="q163" value="c"> /var/bind/named.conf</label>
+  <label><input type="radio" name="q163" value="d"> /etc/named/bind.conf</label>
+</div>
+
+<div class="question" id="q164">
+  <div class="qtext">164. Verdadero / Falso: Un servidor DNS autoritativo responde únicamente por dominios que administra directamente.</div>
+  <label><input type="radio" name="q164" value="v"> Verdadero</label>
+  <label><input type="radio" name="q164" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q165">
+  <div class="qtext">165. ¿Qué comando en Linux permite verificar la resolución DNS de un dominio?</div>
+  <label><input type="radio" name="q165" value="a"> dig</label>
+  <label><input type="radio" name="q165" value="b"> nscheck</label>
+  <label><input type="radio" name="q165" value="c"> dnslookup</label>
+  <label><input type="radio" name="q165" value="d"> netstat</label>
+</div>
+
+<div class="question" id="q166">
+  <div class="qtext">166. Verdadero / Falso: El archivo resolv.conf se usa en Linux para definir servidores DNS.</div>
+  <label><input type="radio" name="q166" value="v"> Verdadero</label>
+  <label><input type="radio" name="q166" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q167">
+  <div class="qtext">167. ¿Qué dirección IP se utiliza comúnmente para las pruebas de loopback?</div>
+  <label><input type="radio" name="q167" value="a"> 127.0.0.1</label>
+  <label><input type="radio" name="q167" value="b"> 192.168.1.1</label>
+  <label><input type="radio" name="q167" value="c"> 10.0.0.1</label>
+  <label><input type="radio" name="q167" value="d"> 255.255.255.255</label>
+</div>
+
+<div class="question" id="q168">
+  <div class="qtext">168. Verdadero / Falso: El archivo /etc/hosts puede utilizarse para resolver nombres sin un servidor DNS.</div>
+  <label><input type="radio" name="q168" value="v"> Verdadero</label>
+  <label><input type="radio" name="q168" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q169">
+  <div class="qtext">169. ¿Qué comando se usa para listar las interfaces de red en Linux?</div>
+  <label><input type="radio" name="q169" value="a"> ip a</label>
+  <label><input type="radio" name="q169" value="b"> ifconfig /all</label>
+  <label><input type="radio" name="q169" value="c"> netstat -i</label>
+  <label><input type="radio" name="q169" value="d"> ls /etc/network</label>
+</div>
+
+<div class="question" id="q170">
+  <div class="qtext">170. Verdadero / Falso: NAT permite que múltiples dispositivos compartan una misma dirección IP pública.</div>
+  <label><input type="radio" name="q170" value="v"> Verdadero</label>
+  <label><input type="radio" name="q170" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q171">
+  <div class="qtext">171. ¿Qué tipo de NAT traduce múltiples direcciones privadas en una sola IP pública?</div>
+  <label><input type="radio" name="q171" value="a"> NAT Overload</label>
+  <label><input type="radio" name="q171" value="b"> Static NAT</label>
+  <label><input type="radio" name="q171" value="c"> Dynamic NAT</label>
+  <label><input type="radio" name="q171" value="d"> Reverse NAT</label>
+</div>
+
+<div class="question" id="q172">
+  <div class="qtext">172. Verdadero / Falso: PAT (Port Address Translation) utiliza puertos para diferenciar las conexiones de los dispositivos internos.</div>
+  <label><input type="radio" name="q172" value="v"> Verdadero</label>
+  <label><input type="radio" name="q172" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q173">
+  <div class="qtext">173. ¿Qué comando de Windows permite habilitar el reenvío de paquetes (RRAS)?</div>
+  <label><input type="radio" name="q173" value="a"> netsh routing ip enable</label>
+  <label><input type="radio" name="q173" value="b"> route add enable</label>
+  <label><input type="radio" name="q173" value="c"> rras start</label>
+  <label><input type="radio" name="q173" value="d"> ipconfig /enable</label>
+</div>
+
+<div class="question" id="q174">
+  <div class="qtext">174. Verdadero / Falso: RRAS (Routing and Remote Access Service) solo está disponible en Linux.</div>
+  <label><input type="radio" name="q174" value="v"> Verdadero</label>
+  <label><input type="radio" name="q174" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q175">
+  <div class="qtext">175. ¿Qué comando de Linux muestra las reglas de firewall activas?</div>
+  <label><input type="radio" name="q175" value="a"> iptables -L</label>
+  <label><input type="radio" name="q175" value="b"> firewall-cmd --list-all</label>
+  <label><input type="radio" name="q175" value="c"> both a y b son correctas</label>
+  <label><input type="radio" name="q175" value="d"> ufw status verbose</label>
+</div>
+
+<div class="question" id="q176">
+  <div class="qtext">176. Verdadero / Falso: El protocolo HTTPS utiliza certificados digitales para cifrar la comunicación.</div>
+  <label><input type="radio" name="q176" value="v"> Verdadero</label>
+  <label><input type="radio" name="q176" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q177">
+  <div class="qtext">177. ¿Qué comando en Linux permite probar la conectividad entre dos equipos mediante paquetes ICMP?</div>
+  <label><input type="radio" name="q177" value="a"> ping</label>
+  <label><input type="radio" name="q177" value="b"> traceroute</label>
+  <label><input type="radio" name="q177" value="c"> netcat</label>
+  <label><input type="radio" name="q177" value="d"> dig</label>
+</div>
+
+<div class="question" id="q178">
+  <div class="qtext">178. Verdadero / Falso: El comando “traceroute” muestra los saltos que realiza un paquete hasta su destino.</div>
+  <label><input type="radio" name="q178" value="v"> Verdadero</label>
+  <label><input type="radio" name="q178" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q179">
+  <div class="qtext">179. ¿Qué capa del modelo OSI se encarga del direccionamiento IP y el enrutamiento?</div>
+  <label><input type="radio" name="q179" value="a"> Capa de red</label>
+  <label><input type="radio" name="q179" value="b"> Capa de enlace</label>
+  <label><input type="radio" name="q179" value="c"> Capa de aplicación</label>
+  <label><input type="radio" name="q179" value="d"> Capa física</label>
+</div>
+
+<div class="question" id="q180">
+  <div class="qtext">180. Verdadero / Falso: En el modelo OSI, la capa de transporte se encarga del control de errores y segmentación de datos.</div>
+  <label><input type="radio" name="q180" value="v"> Verdadero</label>
+  <label><input type="radio" name="q180" value="f"> Falso</label>
+</div>
+        <div class="question" id="q181">
+  <div class="qtext">181. ¿Qué comando permite ver las tablas de enrutamiento en Linux?</div>
+  <label><input type="radio" name="q181" value="a"> ip route show</label>
+  <label><input type="radio" name="q181" value="b"> route -n</label>
+  <label><input type="radio" name="q181" value="c"> Ambas son correctas</label>
+  <label><input type="radio" name="q181" value="d"> netstat -r</label>
+</div>
+
+<div class="question" id="q182">
+  <div class="qtext">182. Verdadero / Falso: La capa física del modelo OSI define el tipo de cable y los conectores utilizados.</div>
+  <label><input type="radio" name="q182" value="v"> Verdadero</label>
+  <label><input type="radio" name="q182" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q183">
+  <div class="qtext">183. ¿Qué protocolo se utiliza para la transferencia de archivos segura sobre SSH?</div>
+  <label><input type="radio" name="q183" value="a"> SFTP</label>
+  <label><input type="radio" name="q183" value="b"> FTP</label>
+  <label><input type="radio" name="q183" value="c"> TFTP</label>
+  <label><input type="radio" name="q183" value="d"> FTPS</label>
+</div>
+
+<div class="question" id="q184">
+  <div class="qtext">184. Verdadero / Falso: El archivo httpd.conf contiene la configuración principal del servidor Apache.</div>
+  <label><input type="radio" name="q184" value="v"> Verdadero</label>
+  <label><input type="radio" name="q184" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q185">
+  <div class="qtext">185. ¿Qué protocolo se usa principalmente para el envío de correos electrónicos?</div>
+  <label><input type="radio" name="q185" value="a"> SMTP</label>
+  <label><input type="radio" name="q185" value="b"> POP3</label>
+  <label><input type="radio" name="q185" value="c"> IMAP</label>
+  <label><input type="radio" name="q185" value="d"> SNMP</label>
+</div>
+
+<div class="question" id="q186">
+  <div class="qtext">186. Verdadero / Falso: El protocolo POP3 permite acceder a los correos en el servidor sin descargarlos localmente.</div>
+  <label><input type="radio" name="q186" value="v"> Verdadero</label>
+  <label><input type="radio" name="q186" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q187">
+  <div class="qtext">187. ¿Qué puerto utiliza el protocolo SSH por defecto?</div>
+  <label><input type="radio" name="q187" value="a"> 22</label>
+  <label><input type="radio" name="q187" value="b"> 23</label>
+  <label><input type="radio" name="q187" value="c"> 80</label>
+  <label><input type="radio" name="q187" value="d"> 443</label>
+</div>
+
+<div class="question" id="q188">
+  <div class="qtext">188. Verdadero / Falso: SSH cifra las credenciales y datos transmitidos entre cliente y servidor.</div>
+  <label><input type="radio" name="q188" value="v"> Verdadero</label>
+  <label><input type="radio" name="q188" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q189">
+  <div class="qtext">189. ¿Qué comando permite iniciar manualmente el servicio de red en CentOS?</div>
+  <label><input type="radio" name="q189" value="a"> systemctl start network</label>
+  <label><input type="radio" name="q189" value="b"> service network start</label>
+  <label><input type="radio" name="q189" value="c"> Ambas son correctas</label>
+  <label><input type="radio" name="q189" value="d"> netctl up</label>
+</div>
+
+<div class="question" id="q190">
+  <div class="qtext">190. Verdadero / Falso: El comando “hostnamectl set-hostname” permite cambiar el nombre del equipo en Linux.</div>
+  <label><input type="radio" name="q190" value="v"> Verdadero</label>
+  <label><input type="radio" name="q190" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q191">
+  <div class="qtext">191. ¿Qué protocolo se usa para asignar direcciones IP automáticamente a los dispositivos?</div>
+  <label><input type="radio" name="q191" value="a"> DHCP</label>
+  <label><input type="radio" name="q191" value="b"> ARP</label>
+  <label><input type="radio" name="q191" value="c"> ICMP</label>
+  <label><input type="radio" name="q191" value="d"> SNMP</label>
+</div>
+
+<div class="question" id="q192">
+  <div class="qtext">192. Verdadero / Falso: DHCP utiliza el puerto UDP 68 para las respuestas del cliente.</div>
+  <label><input type="radio" name="q192" value="v"> Verdadero</label>
+  <label><input type="radio" name="q192" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q193">
+  <div class="qtext">193. ¿Qué protocolo traduce direcciones IP a direcciones físicas (MAC)?</div>
+  <label><input type="radio" name="q193" value="a"> ARP</label>
+  <label><input type="radio" name="q193" value="b"> ICMP</label>
+  <label><input type="radio" name="q193" value="c"> NAT</label>
+  <label><input type="radio" name="q193" value="d"> DNS</label>
+</div>
+
+<div class="question" id="q194">
+  <div class="qtext">194. Verdadero / Falso: El protocolo ARP funciona en la capa de red del modelo OSI.</div>
+  <label><input type="radio" name="q194" value="v"> Verdadero</label>
+  <label><input type="radio" name="q194" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q195">
+  <div class="qtext">195. ¿Qué protocolo se utiliza para obtener información de dispositivos de red como routers y switches?</div>
+  <label><input type="radio" name="q195" value="a"> SNMP</label>
+  <label><input type="radio" name="q195" value="b"> FTP</label>
+  <label><input type="radio" name="q195" value="c"> SSH</label>
+  <label><input type="radio" name="q195" value="d"> SMTP</label>
+</div>
+
+<div class="question" id="q196">
+  <div class="qtext">196. Verdadero / Falso: El protocolo SNMP se usa para administrar y monitorear equipos de red.</div>
+  <label><input type="radio" name="q196" value="v"> Verdadero</label>
+  <label><input type="radio" name="q196" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q197">
+  <div class="qtext">197. ¿Qué comando en Linux muestra la tabla ARP del sistema?</div>
+  <label><input type="radio" name="q197" value="a"> arp -n</label>
+  <label><input type="radio" name="q197" value="b"> ip neigh show</label>
+  <label><input type="radio" name="q197" value="c"> Ambas son correctas</label>
+  <label><input type="radio" name="q197" value="d"> netstat -arp</label>
+</div>
+
+<div class="question" id="q198">
+  <div class="qtext">198. Verdadero / Falso: La máscara de subred define cuántas direcciones IP hay disponibles en una red.</div>
+  <label><input type="radio" name="q198" value="v"> Verdadero</label>
+  <label><input type="radio" name="q198" value="f"> Falso</label>
+</div>
+
+<div class="question" id="q199">
+  <div class="qtext">199. ¿Qué comando permite mostrar información de configuración IP en Windows?</div>
+  <label><input type="radio" name="q199" value="a"> ipconfig</label>
+  <label><input type="radio" name="q199" value="b"> ifconfig</label>
+  <label><input type="radio" name="q199" value="c"> netstat</label>
+  <label><input type="radio" name="q199" value="d"> route print</label>
+</div>
+
+<div class="question" id="q200">
+  <div class="qtext">200. Verdadero / Falso: El comando “ipconfig /release” libera la dirección IP actual asignada al adaptador de red.</div>
+  <label><input type="radio" name="q200" value="v"> Verdadero</label>
+  <label><input type="radio" name="q200" value="f"> Falso</label>
+</div>
+
+        <div id="navigation-buttons">
+            <button type="button" class="btn nav-btn" id="prev-btn" disabled>← Anterior</button>
+            <span id="q-counter">Pregunta 1 de 200</span>
+            <button type="button" class="btn nav-btn" id="next-btn">Siguiente →</button>
+            <button type="button" class="btn nav-btn hidden" id="finish-btn">Finalizar Examen</button>
+        </div>
+        
+        </form>
+    
+    <details id="answer-key-details">
+        <summary><strong>Clave de respuestas (ver cuando quieras)</strong></summary>
+        <div class="answers">
+            <ol>
+                <li>c — Permitir que varios dispositivos compartan una única dirección IP pública (NAT/PAT objetivo principal).</li>
+                <li>b — 192.168.1.10 (rango privado RFC1918).</li>
+                <li>c — PAT (Port Address Translation).</li>
+                <li>v — Verdadero (NAT oculta direcciones internas; no es un reemplazo total de firewall).</li>
+                <li>b — named.conf (archivo principal de BIND / configuración).</li>
+                <li>b — A (registro para nombres → IPv4).</li>
+                <li>c — PTR (resolución inversa IP → nombre).</li>
+                <li>a — systemctl start named (comando systemd).</li>
+                <li>b — Dynamic Host Configuration Protocol.</li>
+                <li>a — /etc/dhcp/dhcpd.conf (archivo típico dhcpd.conf).</li>
+                <li>b — domain-name-servers.</li>
+                <li>c — Asignación dinámica (arrendamientos temporales).</li>
+                <li>a — systemctl start dhcpd.service.</li>
+                <li>b — Deteriora la funcionalidad extremo a extremo y puede complicar túneles.</li>
+                <li>b — netsh (administración RRAS / red en Windows).</li>
+                <li>b — rndc reload (comando para recargar configuración de BIND sin detener servicio).</li>
+                <li>c — CNAME (alias a otro nombre).</li>
+                <li>v — Verdadero (PAT usa puertos para distinguir sesiones).</li>
+                <li>b — anonymous_enable=YES (habilita anónimo en vsftpd).</li>
+                <li>b — Modo activo (el servidor inicia la conexión al puerto indicado por el cliente).</li>
+                <li>a — SSLEngine on (habilita SSL en VirtualHost).</li>
+                <li>a — /etc/pki/tls/certs/server.crt y /etc/pki/tls/private/server.key (ubicación típica en CentOS/RHEL).</li>
+                <li>a — Server Name Indication (SNI).</li>
+                <li>b — Facilita la administración de direcciones IP y evita asignación manual masiva.</li>
+                <li>b — 80 / 443 (HTTP/HTTPS puertos por defecto).</li>
+                <li>v — Verdadero (servidor autoritativo responde con zonas que administra).</li>
+                <li>a — Habilitar NAT/PAT y configurar IP pública en la interfaz WAN (config habitual en router doméstico).</li>
+                <li>a — Proporciona acceso seguro a una red privada a través de Internet (VPN).</li>
+                <li>c — RRAS (Routing and Remote Access Service).</li>
+                <li>b — Especificar el tiempo por defecto (segundos) del arrendamiento DHCP.</li>
+                <li>a — named.conf (archivo que define zonas en BIND).</li>
+                <li>b — La dirección IP privada de un host dentro de la red local (inside local).</li>
+                <li>v — Verdadero (NAT dificulta ciertas funciones end-to-end).</li>
+                <li>a — local_enable (controla acceso de usuarios locales en vsftpd).</li>
+                <li>b — DNS (traduce nombres a IP).</li>
+                <li>a — ipconfig (comando Windows para ver IPs).</li>
+                <li>a — 172.16.5.10 (172.16.0.0/12 es rango privado).</li>
+                <li>a — rndc (herramienta de administración remota para BIND).</li>
+                <li>v — Verdadero (rango de puertos en la IP pública puede saturarse con muchas sesiones PAT).</li>
+                <li>b — RFC 2131 (documento clásico que define DHCP).</li>
+                <li>a — 172.16.0.0 – 172.31.255.255</li>
+                </ol>
+        </div>
+    </details>
+
+    <footer>
+        <p>Basado en: RFC 2131 (DHCP), documentación BIND (named.conf), guías Cisco sobre NAT/PAT y documentación Microsoft RRAS.</p>
+    </footer>
+
+    <script>
+        // Clave de respuestas correctas: {id_pregunta: 'valor_correcto'}
+        // He incluido las 40 respuestas que me proporcionaste. Debes asegurarte de añadir las 160 restantes (q41 a q200).
+        const ANSWER_KEY = {
+            'q1': 'c', 'q2': 'b', 'q3': 'c', 'q4': 'v', 'q5': 'b', 'q6': 'b', 'q7': 'c', 'q8': 'a', 'q9': 'b', 'q10': 'a',
+            'q11': 'b', 'q12': 'c', 'q13': 'a', 'q14': 'b', 'q15': 'b', 'q16': 'b', 'q17': 'c', 'q18': 'v', 'q19': 'b', 'q20': 'b',
+            'q21': 'a', 'q22': 'a', 'q23': 'a', 'q24': 'b', 'q25': 'b', 'q26': 'v', 'q27': 'a', 'q28': 'a', 'q29': 'c', 'q30': 'b',
+            'q31': 'a', 'q32': 'b', 'q33': 'v', 'q34': 'a', 'q35': 'b', 'q36': 'a', 'q37': 'a', 'q38': 'a', 'q39': 'v', 'q40': 'b',
+            // **AÑADE AQUÍ TUS RESPUESTAS q41 a q200 SIGUIENDO EL FORMATO: 'q[número]': '[respuesta_correcta]'**
+            // Por ejemplo: 'q41': 'a', 'q42': 'c', etc.
+            'q41': 'a', 'q42': 'c', 'q43': 'v', 'q44': 'a', 'q45': 'a', 'q46': 'a', 'q47': 'a', 'q48': 'b', 'q49': 'b', 'q50': 'v',
+            'q51': 'b', 'q52': 'a', 'q53': 'v', 'q54': 'b', 'q55': 'c', 'q56': 'v', 'q57': 'a', 'q58': 'a', 'q59': 'c', 'q60': 'v',
+            'q61': 'a', 'q62': 'v', 'q63': 'a', 'q64': 'b', 'q65': 'v', 'q66': 'b', 'q67': 'b', 'q68': 'v', 'q69': 'b', 'q70': 'a',
+            'q71': 'f', 'q72': 'a', 'q73': 'b', 'q74': 'v', 'q75': 'b', 'q76': 'a', 'q77': 'f', 'q78': 'a', 'q79': 'v', 'q80': 'a',
+            'q81': 'b', 'q82': 'v', 'q83': 'b', 'q84': 'v', 'q85': 'a', 'q86': 'v', 'q87': 'c', 'q88': 'a', 'q89': 'v', 'q90': 'b',
+            'q91': 'b', 'q92': 'v', 'q93': 'a', 'q94': 'v', 'q95': 'a', 'q96': 'v', 'q97': 'd', 'q98': 'v', 'q99': 'c', 'q100': 'v',
+            'q101': 'a', 'q102': 'v', 'q103': 'a', 'q104': 'a', 'q105': 'v', 'q106': 'a', 'q107': 'c', 'q108': 'v', 'q109': 'a', 'q110': 'v',
+            'q111': 'a', 'q112': 'v', 'q113': 'a', 'q114': 'v', 'q115': 'a', 'q116': 'v', 'q117': 'b', 'q118': 'v', 'q119': 'a', 'q120': 'v',
+            'q121': 'a', 'q122': 'f', 'q123': 'a', 'q124': 'v', 'q125': 'a', 'q126': 'v', 'q127': 'a', 'q128': 'v', 'q129': 'c', 'q130': 'v',
+            'q131': 'a', 'q132': 'v', 'q133': 'a', 'q134': 'v', 'q135': 'a', 'q136': 'v', 'q137': 'a', 'q138': 'v', 'q139': 'a', 'q140': 'v',
+            'q141': 'a', 'q142': 'v', 'q143': 'a', 'q144': 'f', 'q145': 'a', 'q146': 'v', 'q147': 'a', 'q148': 'v', 'q149': 'a', 'q150': 'v',
+            'q151': 'a', 'q152': 'v', 'q153': 'a', 'q154': 'v', 'q155': 'a', 'q156': 'v', 'q157': 'a', 'q158': 'v', 'q159': 'a', 'q160': 'v',
+            'q161': 'a', 'q162': 'v', 'q163': 'a', 'q164': 'v', 'q165': 'a', 'q166': 'v', 'q167': 'a', 'q168': 'v', 'q169': 'a', 'q170': 'v',
+            'q171': 'a', 'q172': 'v', 'q173': 'a', 'q174': 'f', 'q175': 'c', 'q176': 'v', 'q177': 'a', 'q178': 'v', 'q179': 'a', 'q180': 'v',
+            'q181': 'c', 'q182': 'v', 'q183': 'a', 'q184': 'v', 'q185': 'a', 'q186': 'f', 'q187': 'a', 'q188': 'v', 'q189': 'c', 'q190': 'v',
+            'q191': 'a', 'q192': 'v', 'q193': 'a', 'q194': 'f', 'q195': 'a', 'q196': 'v', 'q197': 'c', 'q198': 'v', 'q199': 'a', 'q200': 'v'
+        };
+
+        const questions = document.querySelectorAll('.question');
+        const TOTAL_QUESTIONS = 200; // Asumimos que tienes 200 preguntas (q1 a q200)
+        let currentQuestionIndex = 0;
+        let timerInterval;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Inicializar contadores y ocultar todas las preguntas excepto la primera
+            document.getElementById('total-questions-display').textContent = TOTAL_QUESTIONS;
+            questions.forEach((q, index) => {
+                q.style.display = 'none';
+            });
+            // Mostrar solo la primera para empezar
+            if (questions.length > 0) {
+                questions[0].style.display = 'block';
+            }
+        });
+
+        // --- Lógica del Temporizador ---
+        function startTimer(duration) {
+            let time = duration;
+            const display = document.getElementById('countdown');
+
+            function updateTimer() {
+                let hours = Math.floor(time / 3600);
+                let minutes = Math.floor((time % 3600) / 60);
+                let seconds = Math.floor(time % 60);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+                hours = hours < 10 ? "0" + hours : hours;
+
+                display.textContent = hours + ":" + minutes + ":" + seconds;
+
+                if (--time < 0) {
+                    clearInterval(timerInterval);
+                    alert("¡Tiempo agotado! Tu examen ha finalizado automáticamente.");
+                    submitExam();
+                }
+            }
+
+            updateTimer(); // Ejecutar inmediatamente para mostrar el valor inicial
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        // --- Lógica de Navegación ---
+        function showQuestion(index) {
+            questions.forEach((q, i) => {
+                q.style.display = (i === index) ? 'block' : 'none';
+            });
+            currentQuestionIndex = index;
+            document.getElementById('q-counter').textContent = `Pregunta ${index + 1} de ${TOTAL_QUESTIONS}`;
+
+            document.getElementById('prev-btn').disabled = (index === 0);
+            
+            // Si estamos en la última pregunta, mostramos el botón de Finalizar
+            const finishBtn = document.getElementById('finish-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            if (index === TOTAL_QUESTIONS - 1) {
+                nextBtn.classList.add('hidden');
+                finishBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                finishBtn.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            if (currentQuestionIndex < TOTAL_QUESTIONS - 1) {
+                showQuestion(currentQuestionIndex + 1);
+            }
+        });
+
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                showQuestion(currentQuestionIndex - 1);
+            }
+        });
+
+        // --- Lógica del Envío y Calificación ---
+        function submitExam() {
+            clearInterval(timerInterval);
+            let score = 0;
+            let answeredCount = 0;
+            
+            const form = document.getElementById('exam-form');
+            const formData = new FormData(form);
+
+            // Recorrer todas las respuestas en el formulario
+            for (const [name, value] of formData.entries()) {
+                if (ANSWER_KEY[name]) {
+                    answeredCount++;
+                    // Comparar la respuesta del usuario (value) con la clave
+                    if (value === ANSWER_KEY[name]) {
+                        score++;
+                    }
+                }
+            }
+            
+            // Ocultar elementos del examen
+            form.classList.add('hidden');
+            document.getElementById('timer-area').classList.add('hidden');
+            document.getElementById('navigation-buttons').classList.add('hidden');
+
+            // Mostrar resultados
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('answered-count').textContent = answeredCount;
+            document.getElementById('score-area').classList.remove('hidden');
+
+            // Opcional: Ocultar o deshabilitar la clave de respuestas si no ha terminado
+            document.getElementById('answer-key-details').open = false; 
+        }
+
+        document.getElementById('finish-btn').addEventListener('click', () => {
+            if (confirm("¿Estás seguro de que quieres finalizar el examen? Una vez finalizado, se enviarán tus respuestas.")) {
+                submitExam();
+            }
+        });
+
+
+        // --- Botón de Inicio ---
+        document.getElementById('start-exam-btn').addEventListener('click', () => {
+            // Ocultar área de inicio
+            document.getElementById('start-area').classList.add('hidden');
+            
+            // Mostrar examen, temporizador y botones de navegación
+            document.getElementById('exam-form').classList.remove('hidden');
+            document.getElementById('timer-area').style.display = 'block';
+            document.getElementById('navigation-buttons').style.display = 'flex';
+            
+            // Ocultar la clave de respuestas al iniciar
+            document.getElementById('answer-key-details').classList.add('hidden');
+
+            // 3.5 horas en segundos: 3 * 3600 + 30 * 60 = 10800 + 1800 = 12600
+            const threeHoursThirtyMinutes = 12600; 
+            startTimer(threeHoursThirtyMinutes);
+            
+            // Mostrar la primera pregunta
+            showQuestion(0); 
+        });
+
+    </script>
+</body>
+</html>
